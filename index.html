@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FF5B24" />
+  <meta name="description" content="Vipps på Holmenkollstafetten — løypesimulator" />
+  <title>Vipps · Holmenkollstafetten</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">V</span>
+      <div class="brand-text">
+        <h1>Holmenkollstafetten</h1>
+        <p>Vipps-lagene · 15 etapper · 18 km</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="map-card" aria-label="Løypekart">
+      <svg id="track" viewBox="0 0 400 720" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Holmenkollstafetten løype">
+        <defs>
+          <linearGradient id="trackGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1a1a1a" />
+            <stop offset="100%" stop-color="#2a2a2a" />
+          </linearGradient>
+          <filter id="dotShadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-opacity="0.4" />
+          </filter>
+        </defs>
+
+        <!-- Background hill silhouettes -->
+        <path class="hill hill-back" d="M0,260 C60,230 110,250 160,220 C220,185 260,210 320,180 C360,160 390,175 400,170 L400,720 L0,720 Z" />
+        <path class="hill hill-front" d="M0,330 C70,310 120,340 180,310 C240,285 290,320 340,300 C370,290 390,300 400,295 L400,720 L0,720 Z" />
+
+        <!-- Track shadow + base -->
+        <path id="track-shadow" class="track-shadow" d="" />
+        <path id="track-path" class="track-line" d="" />
+
+        <!-- Checkpoints get added by JS -->
+        <g id="checkpoints"></g>
+        <!-- Runners get added by JS -->
+        <g id="runners"></g>
+      </svg>
+
+      <div class="leg-readout" id="legReadout" aria-live="polite">
+        <span class="leg-label">Etappe</span>
+        <span class="leg-name" id="legName">Klar til start</span>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Avspilling">
+      <div class="time-row">
+        <span class="time-elapsed" id="timeElapsed">0:00</span>
+        <input id="scrubber" class="scrubber" type="range" min="0" max="1000" value="0" step="1" aria-label="Tidslinje" />
+        <span class="time-total" id="timeTotal">1:22:17</span>
+      </div>
+      <div class="button-row">
+        <button id="playBtn" class="play-btn" type="button" aria-label="Start">
+          <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z" /></svg>
+        </button>
+        <div class="speed-group" role="group" aria-label="Hastighet">
+          <button class="speed-btn" data-speed="30">30×</button>
+          <button class="speed-btn is-active" data-speed="60">60×</button>
+          <button class="speed-btn" data-speed="120">120×</button>
+          <button class="speed-btn" data-speed="300">300×</button>
+        </div>
+        <button id="restartBtn" class="restart-btn" type="button" aria-label="Start på nytt">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 7l5 5V8c3.31 0 6 2.69 6 6 0 3.31-2.69 6-6 6-3.31 0-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z" /></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="leaderboard" aria-label="Stilling">
+      <h2 class="section-title">Stilling</h2>
+      <ol id="standings" class="standings"></ol>
+    </section>
+
+    <section class="splits" aria-label="Etappetider">
+      <h2 class="section-title">Etappetider</h2>
+      <div class="splits-scroller">
+        <table id="splitsTable" class="splits-table">
+          <thead>
+            <tr>
+              <th scope="col">Etappe</th>
+              <th scope="col" class="team-col" data-team="fast">Fort</th>
+              <th scope="col" class="team-col" data-team="middle">Passe fort</th>
+              <th scope="col" class="team-col" data-team="slow">Fremover</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="footnote">Alle tre Vipps-lagene fullførte løpet. Trykk play for å se simuleringen.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Laget med <span aria-hidden="true">♥</span> for Vipps · Holmenkollstafetten 2026</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
