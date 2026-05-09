@@ -206,7 +206,7 @@
           <span class="team-swatch" style="--c:${team.color}"></span>
           <span>${team.name}</span>
         </div>
-        <div class="team-meta">Etappe <span data-role="leg">1</span> · <span data-role="dist">0,0 km</span></div>
+        <div class="team-meta" data-role="meta">Etappe 1 · 0,0 km</div>
       </div>
       <div class="team-status">
         <div class="team-time" data-role="time">0:00</div>
@@ -217,8 +217,7 @@
     standingEls.set(team.id, {
       root: li,
       rank: li.querySelector('[data-role="rank"]'),
-      leg: li.querySelector('[data-role="leg"]'),
-      dist: li.querySelector('[data-role="dist"]'),
+      meta: li.querySelector('[data-role="meta"]'),
       time: li.querySelector('[data-role="time"]'),
       progress: li.querySelector('[data-role="progress"]'),
     });
@@ -291,12 +290,14 @@
     ranked.forEach((p, rankIdx) => {
       const els = standingEls.get(p.team.id);
       els.rank.textContent = rankIdx + 1;
-      els.leg.textContent = Math.min(p.leg, 15);
-      els.dist.textContent = `${(p.dist / 1000).toFixed(1)} km`;
       els.time.textContent = fmtTime(p.displayTime);
-      els.progress.textContent = p.finished
-        ? 'i mål'
-        : `${Math.round((p.dist / TOTAL_DISTANCE) * 100)}%`;
+      if (p.finished && p.team.overall) {
+        els.meta.textContent = `#${p.team.overall.rank} av ${p.team.overall.total} · ${p.team.overall.percentile}`;
+        els.progress.textContent = 'i mål';
+      } else {
+        els.meta.textContent = `Etappe ${Math.min(p.leg, 15)} · ${(p.dist / 1000).toFixed(1)} km`;
+        els.progress.textContent = `${Math.round((p.dist / TOTAL_DISTANCE) * 100)}%`;
+      }
       els.root.classList.toggle('is-leader', rankIdx === 0);
       els.root.classList.toggle('is-finished', p.finished);
       // Reorder DOM so the visual order matches ranking.

@@ -43,7 +43,7 @@ const TEAMS = [
     color: '#FF5B24',
     initial: 'F',
     startGroup: '13:20',
-    overall: { rank: 373, total: 3734, percentile: 'topp 10%' },
+    overall: { rank: 390, total: 4972, percentile: 'topp 8%' },
     splits: [
       { total: 227, split: 227, pace: 206 },          // 3:47
       { total: 445, split: 219, pace: 204 },          // 7:25
@@ -69,7 +69,7 @@ const TEAMS = [
     color: '#F59E0B',
     initial: 'P',
     startGroup: '14:45',
-    overall: null,
+    overall: { rank: 1699, total: 4972, percentile: 'topp 35%' },
     splits: [
       { total: 277, split: 277, pace: 252 },          // 4:37
       { total: 560, split: 283, pace: 265 },          // 9:20
@@ -95,7 +95,7 @@ const TEAMS = [
     color: '#4F46E5',
     initial: 'F',
     startGroup: '14:45',
-    overall: null,
+    overall: { rank: 2362, total: 4972, percentile: 'topp 48%' },
     splits: [
       { total: 332, split: 332, pace: 302 },          // 5:32
       { total: 618, split: 286, pace: 267 },          // 10:18
