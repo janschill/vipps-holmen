@@ -237,7 +237,8 @@
     TEAMS.forEach((team) => {
       const td = document.createElement('td');
       const split = team.splits[i];
-      td.textContent = fmtTime(split.split);
+      const prevTotal = i === 0 ? 0 : team.splits[i - 1].total;
+      td.textContent = fmtTime(split.total - prevTotal);
       if (split.estimated) td.classList.add('estimated');
       td.dataset.teamId = team.id;
       tr.appendChild(td);
